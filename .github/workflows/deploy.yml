@@ -29,13 +29,17 @@ jobs:
           cache: npm
           cache-dependency-path: kabitha-portfolio/package-lock.json
 
+      - name: Remove existing dependencies
+        working-directory: ./kabitha-portfolio
+        run: rm -rf node_modules
+
       - name: Install dependencies
         working-directory: ./kabitha-portfolio
         run: npm install
 
       - name: Build
         working-directory: ./kabitha-portfolio
-        run: npm run build
+        run: node ./node_modules/vite/bin/vite.js build
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
